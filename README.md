@@ -1,36 +1,38 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Turiya website prototype
 
-## Getting Started
+Prototype homepage for Turiya, which turns real places into 360° virtual tours for web, Google Maps and VR.
+Live preview: https://turiya-build-prototype.vercel.app
 
-First, run the development server:
+Next.js 16, React 19, Tailwind CSS 4, three.js (React Three Fiber), GSAP and Lenis.
+
+## What's on the page
+
+- **Hero:** the headline has live strips of real 360° photos in it, which pan by themselves and can be dragged.
+- **How a tour is built:** Plan, Capture, Stitch, Hotspots, Publish. A flat 360° photo wraps into a sphere as the steps play.
+- **Footer:** large wordmark with a letter-by-letter reveal.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Files
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Path | What |
+| --- | --- |
+| `src/components/Hero.tsx`, `pano.ts` | Headline and its draggable photo strips |
+| `src/components/BuildSection.tsx` | The five-step sequence and its text |
+| `src/components/PanoStage.tsx` | The 3D scene that bends the flat photo into a sphere |
+| `src/data/tour.json` | Tour data: stops, hotspots, categories |
+| `public/tour/` | Images made from the tour |
+| `scripts/build-assets.mjs` | Rebuilds those images and the JSON from a Pano2VR export |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+To rebuild the tour files (needs the original export, which isn't in this repo):
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+node scripts/build-assets.mjs <extracted-tour-dir> <nodes.json>
+```
